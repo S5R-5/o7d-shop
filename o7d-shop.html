@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>o7d shop | منجر أحد</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --bg: #0a0c10;
+    --bg2: #0f1218;
+    --bg3: #151a22;
+    --border: #1e2530;
+    --border2: #252d3a;
+    --accent: #00d4ff;
+    --accent2: #0099cc;
+    --accent3: #00ffb3;
+    --text: #e8edf5;
+    --text2: #8a97aa;
+    --text3: #5a6678;
+  }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'IBM Plex Sans Arabic', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    overflow-x: hidden;
+    line-height: 1.6;
+  }
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: 
+      linear-gradient(rgba(0,212,255,0.025) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,212,255,0.025) 1px, transparent 1px);
+    background-size: 60px 60px;
+    pointer-events: none;
+    z-index: 0;
+  }
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 0 40px;
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(10,12,16,0.9);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+  .logo-badge {
+    font-family: 'Space Mono', monospace;
+    font-size: 17px; font-weight: 700;
+    color: var(--accent);
+    background: rgba(0,212,255,0.08);
+    border: 1px solid rgba(0,212,255,0.25);
+    padding: 4px 12px; border-radius: 6px;
+  }
+  .logo-text { font-size: 14px; font-weight: 500; color: var(--text2); }
+  .nav-links { display: flex; align-items: center; gap: 28px; list-style: none; }
+  .nav-links a {
+    color: var(--text2); text-decoration: none; font-size: 14px;
+    transition: color 0.2s; position: relative;
+  }
+  .nav-links a::after {
+    content: ''; position: absolute;
+    bottom: -4px; right: 0; width: 0; height: 1px;
+    background: var(--accent); transition: width 0.3s;
+  }
+  .nav-links a:hover { color: var(--accent); }
+  .nav-links a:hover::after { width: 100%; }
+  .nav-cta {
+    background: var(--accent) !important;
+    color: #000 !important;
+    padding: 8px 18px !important;
+    border-radius: 6px;
+    font-weight: 700 !important;
+  }
+  .nav-cta:hover { background: #33ddff !important; box-shadow: 0 0 20px rgba(0,212,255,0.4) !important; }
+  .nav-cta::after { display: none !important; }
+
+  .hero {
+    min-height: 100vh;
+    display: flex; align-items: center; justify-content: center;
+    flex-direction: column;
+    padding: 100px 40px 60px;
+    position: relative; z-index: 1; text-align: center;
+  }
+  .hero-glow {
+    position: absolute; top: 25%; left: 50%;
+    transform: translateX(-50%);
+    width: 700px; height: 400px;
+    background: radial-gradient(ellipse, rgba(0,212,255,0.07) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-tag {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(0,212,255,0.06);
+    border: 1px solid rgba(0,212,255,0.2);
+    border-radius: 100px; padding: 6px 18px;
+    font-size: 11px; color: var(--accent);
+    font-family: 'Space Mono', monospace; letter-spacing: 2px;
+    margin-bottom: 32px;
+    animation: fadeUp 0.8s ease both;
+  }
+  .hero-tag .dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--accent3); box-shadow: 0 0 8px var(--accent3);
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.3} }
+  .hero h1 {
+    font-size: clamp(40px, 7vw, 78px);
+    font-weight: 700; line-height: 1.1; letter-spacing: -1px;
+    margin-bottom: 10px;
+    animation: fadeUp 0.8s 0.1s ease both;
+  }
+  .hero h1 .accent { color: var(--accent); }
+  .hero-sub {
+    font-family: 'Space Mono', monospace;
+    font-size: clamp(16px,2vw,22px);
+    color: var(--text3); letter-spacing: 4px;
+    margin-bottom: 20px;
+    animation: fadeUp 0.8s 0.15s ease both;
+  }
+  .hero p {
+    max-width: 520px; font-size: 16px; color: var(--text2);
+    line-height: 1.8; margin-bottom: 40px;
+    animation: fadeUp 0.8s 0.25s ease both;
+  }
+  .hero-btns {
+    display: flex; gap: 14px; justify-content: center; flex-wrap: wrap;
+    animation: fadeUp 0.8s 0.35s ease both;
+  }
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--accent); color: #000; text-decoration: none;
+    padding: 13px 28px; border-radius: 8px; font-weight: 700; font-size: 15px;
+    transition: all 0.2s;
+  }
+  .btn-primary:hover {
+    background: #33ddff;
+    box-shadow: 0 0 30px rgba(0,212,255,0.5);
+    transform: translateY(-2px);
+  }
+  .btn-secondary {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: transparent; color: var(--text); text-decoration: none;
+    padding: 13px 28px; border-radius: 8px; font-size: 15px;
+    border: 1px solid var(--border2); transition: all 0.2s;
+  }
+  .btn-secondary:hover { border-color: var(--accent); color: var(--accent); background: rgba(0,212,255,0.04); }
+  .terminal-line {
+    font-family: 'Space Mono', monospace; font-size: 11px;
+    color: var(--text3); margin-top: 48px;
+    display: flex; align-items: center; justify-content: center; gap: 4px;
+  }
+  .terminal-line .g { color: var(--accent3); }
+  .terminal-line .b { color: var(--accent); }
+  .cursor {
+    width: 7px; height: 13px; background: var(--accent);
+    display: inline-block; animation: blink 1s infinite;
+  }
+  @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
+
+  .stats-bar {
+    position: relative; z-index: 1;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    background: var(--bg2);
+    padding: 24px 40px;
+    display: flex; align-items: center;
+    justify-content: center; gap: 60px; flex-wrap: wrap;
+  }
+  .stat-item { text-align: center; }
+  .stat-num { font-family: 'Space Mono',monospace; font-size: 26px; font-weight: 700; color: var(--accent); display: block; }
+  .stat-label { font-size: 12px; color: var(--text3); margin-top: 4px; }
+  .stat-div { width: 1px; height: 36px; background: var(--border); }
+
+  .wrap { max-width: 1100px; margin: 0 auto; padding: 80px 40px; position: relative; z-index: 1; }
+  .section-tag {
+    font-family: 'Space Mono',monospace; font-size: 10px;
+    letter-spacing: 3px; color: var(--accent); text-transform: uppercase;
+    margin-bottom: 12px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .section-tag::before { content:''; display:inline-block; width:18px; height:1px; background:var(--accent); }
+  .section-title { font-size: clamp(26px,4vw,40px); font-weight: 700; letter-spacing: -0.5px; margin-bottom: 10px; }
+  .section-desc { font-size: 15px; color: var(--text2); max-width: 480px; line-height: 1.8; margin-bottom: 44px; }
+
+  .services-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(290px,1fr)); gap: 18px; }
+  .service-card {
+    background: var(--bg2); border: 1px solid var(--border);
+    border-radius: 12px; padding: 28px;
+    transition: all 0.3s; position: relative; overflow: hidden;
+  }
+  .service-card::before {
+    content:''; position:absolute; top:0; right:0;
+    width:100px; height:100px;
+    background: radial-gradient(ellipse at top right, rgba(0,212,255,0.06), transparent);
+    pointer-events: none;
+  }
+  .service-card:hover { border-color: rgba(0,212,255,0.35); box-shadow: 0 0 24px rgba(0,212,255,0.1); transform: translateY(-3px); }
+  .s-icon { width: 46px; height: 46px; border-radius: 10px; display: flex; align-items: center; justify-content: center; margin-bottom: 16px; font-size: 20px; }
+  .s-icon.ig { background:rgba(225,48,108,0.1); border:1px solid rgba(225,48,108,0.2); }
+  .s-icon.tg { background:rgba(0,136,204,0.1); border:1px solid rgba(0,136,204,0.2); }
+  .s-icon.fb { background:rgba(24,119,242,0.1); border:1px solid rgba(24,119,242,0.2); }
+  .p-badge {
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 3px 10px; border-radius: 100px;
+    font-size: 10px; font-weight: 600;
+    font-family: 'Space Mono',monospace; margin-bottom: 14px;
+  }
+  .b-ig { background:rgba(225,48,108,0.1); color:#e1306c; border:1px solid rgba(225,48,108,0.2); }
+  .b-tg { background:rgba(0,136,204,0.1); color:#0088cc; border:1px solid rgba(0,136,204,0.2); }
+  .b-fb { background:rgba(24,119,242,0.1); color:#1877f2; border:1px solid rgba(24,119,242,0.2); }
+  .service-card h3 { font-size: 17px; font-weight: 600; margin-bottom: 9px; }
+  .service-card p { font-size: 13px; color: var(--text2); line-height: 1.7; margin-bottom: 16px; }
+  .s-feats { list-style: none; display: flex; flex-direction: column; gap: 7px; }
+  .s-feats li { font-size: 13px; color: var(--text2); display: flex; align-items: center; gap: 8px; }
+  .s-feats li::before { content:'✓'; color:var(--accent3); font-weight:700; font-size:11px; }
+
+  .how-wrap { background: var(--bg2); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+  .steps-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(200px,1fr)); gap: 0; position: relative; }
+  .steps-grid::before {
+    content:''; position:absolute;
+    top: 28px; right:12%; left:12%; height:1px;
+    background: linear-gradient(90deg, transparent, var(--border2), var(--border2), transparent);
+  }
+  .step { text-align: center; padding: 20px 24px; }
+  .step-num {
+    width: 54px; height: 54px; border-radius: 50%;
+    background: var(--bg); border: 1px solid var(--border2);
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 18px;
+    font-family: 'Space Mono',monospace; font-size: 15px; font-weight: 700;
+    color: var(--accent); position: relative; z-index: 1;
+    transition: all 0.3s;
+  }
+  .step:hover .step-num { border-color:var(--accent); box-shadow:0 0 20px rgba(0,212,255,0.25); background:rgba(0,212,255,0.04); }
+  .step h4 { font-size: 15px; font-weight: 600; margin-bottom: 7px; }
+  .step p { font-size: 13px; color: var(--text2); line-height: 1.7; }
+
+  .why-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(240px,1fr)); gap: 14px; }
+  .why-card {
+    background: var(--bg2); border: 1px solid var(--border);
+    border-radius: 10px; padding: 22px; transition: border-color 0.3s;
+  }
+  .why-card:hover { border-color: rgba(0,212,255,0.3); }
+  .why-icon { font-size: 22px; margin-bottom: 12px; }
+  .why-card h4 { font-size: 15px; font-weight: 600; margin-bottom: 7px; }
+  .why-card p { font-size: 13px; color: var(--text2); line-height: 1.7; }
+
+  .contact-section { position: relative; z-index: 1; padding: 80px 40px; text-align: center; }
+  .contact-glow {
+    position: absolute; bottom: 0; left: 50%; transform: translateX(-50%);
+    width: 500px; height: 300px;
+    background: radial-gradient(ellipse, rgba(0,212,255,0.06) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .contact-inner { max-width: 600px; margin: 0 auto; }
+  .contact-box {
+    background: var(--bg2); border: 1px solid var(--border);
+    border-radius: 16px; padding: 44px 36px; position: relative; overflow: hidden;
+  }
+  .contact-box::before {
+    content:''; position:absolute; top:0; left:0; right:0; height:2px;
+    background: linear-gradient(90deg, transparent, var(--accent), transparent);
+  }
+  .contact-box h2 { font-size: 30px; font-weight: 700; margin-bottom: 10px; }
+  .contact-box > p { color:var(--text2); font-size:15px; margin-bottom:32px; line-height:1.8; }
+  .c-links { display: flex; flex-direction: column; gap: 10px; }
+  .c-link {
+    display: flex; align-items: center; justify-content: space-between;
+    background: var(--bg3); border: 1px solid var(--border);
+    border-radius: 10px; padding: 14px 18px;
+    text-decoration: none; color: var(--text); transition: all 0.2s; font-size: 14px;
+  }
+  .c-link:hover { border-color: var(--accent); background: rgba(0,212,255,0.04); color: var(--accent); }
+  .c-link-l { display: flex; align-items: center; gap: 12px; }
+  .c-ico { width: 34px; height: 34px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 15px; }
+  .ico-ig { background: rgba(225,48,108,0.1); }
+  .ico-tg { background: rgba(0,136,204,0.1); }
+  .ico-fb { background: rgba(24,119,242,0.1); }
+  .c-arrow { color: var(--text3); font-size: 16px; transition: transform 0.2s, color 0.2s; }
+  .c-link:hover .c-arrow { transform: translateX(-4px); color: var(--accent); }
+
+  footer {
+    position: relative; z-index: 1;
+    border-top: 1px solid var(--border);
+    padding: 26px 40px;
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 14px;
+  }
+  footer p { font-size: 12px; color: var(--text3); }
+  .f-links { display: flex; gap: 22px; list-style: none; }
+  .f-links a { color: var(--text3); text-decoration: none; font-size: 12px; transition: color 0.2s; }
+  .f-links a:hover { color: var(--accent); }
+
+  @keyframes fadeUp { from{opacity:0;transform:translateY(22px)} to{opacity:1;transform:translateY(0)} }
+  .fu { opacity:0; transform:translateY(28px); transition: opacity 0.65s ease, transform 0.65s ease; }
+  .fu.vis { opacity:1; transform:translateY(0); }
+
+  ::-webkit-scrollbar{width:5px}
+  ::-webkit-scrollbar-track{background:var(--bg)}
+  ::-webkit-scrollbar-thumb{background:var(--border2);border-radius:3px}
+  ::-webkit-scrollbar-thumb:hover{background:var(--accent2)}
+
+  @media(max-width:768px){
+    nav{padding:0 18px}
+    .nav-links{display:none}
+    .wrap,.contact-section{padding:56px 20px}
+    .stats-bar{gap:24px;padding:18px}
+    .stat-div{display:none}
+    .hero{padding:96px 20px 48px}
+    footer{padding:22px 20px;justify-content:center;text-align:center}
+    .steps-grid::before{display:none}
+    .contact-box{padding:28px 18px}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="#">
+    <span class="logo-badge">o7d</span>
+    <span class="logo-text">منجر أحد</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#services">الخدمات</a></li>
+    <li><a href="#how">كيف نعمل</a></li>
+    <li><a href="#why">لماذا نحن</a></li>
+    <li><a href="#contact" class="nav-cta">تواصل معنا</a></li>
+  </ul>
+</nav>
+
+<div class="hero">
+  <div class="hero-glow"></div>
+  <span class="hero-tag">
+    <span class="dot"></span>
+    BOT DEVELOPMENT SERVICES
+  </span>
+  <h1>بوتات ذكية<br>لـ<span class="accent">مواقع التواصل</span></h1>
+  <p class="hero-sub">o7d shop</p>
+  <p>نصمم ونطور بوتات احترافية لإنستقرام وتيليغرام وفيسبوك — تعمل على مدار الساعة وتنجز مهامك تلقائيًا.</p>
+  <div class="hero-btns">
+    <a href="#contact" class="btn-primary">
+      ابدأ الآن
+      <svg width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path d="M19 12H5m0 0 7 7m-7-7 7-7"/></svg>
+    </a>
+    <a href="#services" class="btn-secondary">استكشف الخدمات</a>
+  </div>
+  <div class="terminal-line">
+    <span class="g">✓</span>&nbsp;<span class="b">bot.status</span>&nbsp;=&nbsp;online&nbsp;|&nbsp;uptime: 99.9%<span class="cursor"></span>
+  </div>
+</div>
+
+<div class="stats-bar">
+  <div class="stat-item fu">
+    <span class="stat-num">+50</span>
+    <div class="stat-label">بوت تم تسليمه</div>
+  </div>
+  <div class="stat-div"></div>
+  <div class="stat-item fu">
+    <span class="stat-num">3</span>
+    <div class="stat-label">منصات مدعومة</div>
+  </div>
+  <div class="stat-div"></div>
+  <div class="stat-item fu">
+    <span class="stat-num">99.9%</span>
+    <div class="stat-label">وقت تشغيل مضمون</div>
+  </div>
+  <div class="stat-div"></div>
+  <div class="stat-item fu">
+    <span class="stat-num">24/7</span>
+    <div class="stat-label">دعم فني متواصل</div>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<div class="wrap" id="services">
+  <div class="section-tag">الخدمات</div>
+  <h2 class="section-title">ماذا نقدم لك؟</h2>
+  <p class="section-desc">بوتات مخصصة بالكامل حسب احتياجاتك، مع دعم فني مستمر وتحديثات دورية.</p>
+  <div class="services-grid">
+    <div class="service-card fu">
+      <div class="s-icon ig">📸</div>
+      <span class="p-badge b-ig">Instagram</span>
+      <h3>بوتات إنستقرام</h3>
+      <p>أتمتة كاملة لحسابك — تفاعل تلقائي، إدارة متابعين، ورسائل مباشرة ذكية.</p>
+      <ul class="s-feats">
+        <li>رد تلقائي على التعليقات والرسائل</li>
+        <li>متابعة وإلغاء متابعة ذكي</li>
+        <li>جمع وتصنيف المتابعين</li>
+        <li>بوت ستوري إنتراكتيف</li>
+      </ul>
+    </div>
+    <div class="service-card fu">
+      <div class="s-icon tg">✈️</div>
+      <span class="p-badge b-tg">Telegram</span>
+      <h3>بوتات تيليغرام</h3>
+      <p>بوتات متكاملة للقنوات والمجموعات — إدارة، أوامر مخصصة، وأنظمة عضوية.</p>
+      <ul class="s-feats">
+        <li>بوتات إدارة قنوات ومجموعات</li>
+        <li>نظام اشتراكات وعضوية VIP</li>
+        <li>ردود آلية وأوامر مخصصة</li>
+        <li>بوت متجر داخل تيليغرام</li>
+      </ul>
+    </div>
+    <div class="service-card fu">
+      <div class="s-icon fb">📘</div>
+      <span class="p-badge b-fb">Facebook</span>
+      <h3>بوتات فيسبوك</h3>
+      <p>أتمتة صفحتك وماسنجرك — تفاعل مع العملاء على مدار الساعة بدون توقف.</p>
+      <ul class="s-feats">
+        <li>بوت ماسنجر ذكي للعملاء</li>
+        <li>رد تلقائي على تعليقات المنشورات</li>
+        <li>ربط مع المتجر الإلكتروني</li>
+        <li>حملات رسائل مجمعة</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- HOW -->
+<div class="how-wrap" id="how">
+  <div class="wrap" style="padding-top:72px;padding-bottom:72px">
+    <div class="section-tag">العملية</div>
+    <h2 class="section-title">كيف نعمل معك؟</h2>
+    <p class="section-desc" style="margin-bottom:52px">من أول تواصل حتى تسليم البوت — عملية واضحة وسريعة.</p>
+    <div class="steps-grid">
+      <div class="step fu">
+        <div class="step-num">01</div>
+        <h4>تواصل معنا</h4>
+        <p>أخبرنا باحتياجك — المنصة والوظائف المطلوبة.</p>
+      </div>
+      <div class="step fu">
+        <div class="step-num">02</div>
+        <h4>التخطيط والتصميم</h4>
+        <p>نصمم البوت المثالي ونحدد المدة والتفاصيل التقنية.</p>
+      </div>
+      <div class="step fu">
+        <div class="step-num">03</div>
+        <h4>التطوير والاختبار</h4>
+        <p>نطور البوت ونختبره بشكل كامل قبل التسليم.</p>
+      </div>
+      <div class="step fu">
+        <div class="step-num">04</div>
+        <h4>التسليم والدعم</h4>
+        <p>نسلمك البوت جاهزًا مع دعم فني مستمر بعد التسليم.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- WHY -->
+<div class="wrap" id="why">
+  <div class="section-tag">لماذا نحن</div>
+  <h2 class="section-title">ما الذي يميزنا؟</h2>
+  <p class="section-desc">لسنا مجرد مطورين — نحن شركاء في نجاحك الرقمي.</p>
+  <div class="why-grid">
+    <div class="why-card fu"><div class="why-icon">⚡</div><h4>تسليم سريع</h4><p>أغلب البوتات تُسلَّم خلال 24 إلى 72 ساعة بدون تأخير.</p></div>
+    <div class="why-card fu"><div class="why-icon">🔧</div><h4>تخصيص كامل</h4><p>كل بوت مصمم خصيصًا لك — لا قوالب جاهزة، كل شيء من الصفر.</p></div>
+    <div class="why-card fu"><div class="why-icon">🛡️</div><h4>أمان وموثوقية</h4><p>بوتاتنا آمنة ومستقرة مع uptime يصل إلى 99.9%.</p></div>
+    <div class="why-card fu"><div class="why-icon">💬</div><h4>دعم مستمر</h4><p>متاحون دائمًا لأي سؤال أو تعديل أو تحديث بعد التسليم.</p></div>
+    <div class="why-card fu"><div class="why-icon">💡</div><h4>أفكار مبتكرة</h4><p>نقترح عليك أفكارًا لتحسين أداء بوتك بشكل مستمر.</p></div>
+    <div class="why-card fu"><div class="why-icon">🤝</div><h4>ثقة وشفافية</h4><p>نوضح كل التفاصيل مسبقًا — لا مفاجآت بعد البدء.</p></div>
+  </div>
+</div>
+
+<!-- CONTACT -->
+<div class="contact-section" id="contact">
+  <div class="contact-glow"></div>
+  <div class="contact-inner">
+    <div class="contact-box">
+      <div class="section-tag" style="justify-content:center;margin-bottom:14px">تواصل معنا</div>
+      <h2>جاهز تبدأ؟</h2>
+      <p>تواصل معنا الآن عبر أي منصة تفضلها — سنرد عليك في أقرب وقت ونبدأ مباشرة.</p>
+      <div class="c-links">
+        <a href="https://t.me/o7d_shop" class="c-link" target="_blank">
+          <div class="c-link-l">
+            <div class="c-ico ico-tg">✈️</div>
+            <div>
+              <div style="font-weight:600;font-size:14px">تيليغرام</div>
+              <div style="font-size:11px;color:var(--text3)">@o7d_shop</div>
+            </div>
+          </div>
+          <span class="c-arrow">←</span>
+        </a>
+        <a href="https://instagram.com/o7d_shop" class="c-link" target="_blank">
+          <div class="c-link-l">
+            <div class="c-ico ico-ig">📸</div>
+            <div>
+              <div style="font-weight:600;font-size:14px">إنستقرام</div>
+              <div style="font-size:11px;color:var(--text3)">@o7d_shop</div>
+            </div>
+          </div>
+          <span class="c-arrow">←</span>
+        </a>
+        <a href="https://facebook.com/o7dshop" class="c-link" target="_blank">
+          <div class="c-link-l">
+            <div class="c-ico ico-fb">📘</div>
+            <div>
+              <div style="font-weight:600;font-size:14px">فيسبوك</div>
+              <div style="font-size:11px;color:var(--text3)">o7d shop</div>
+            </div>
+          </div>
+          <span class="c-arrow">←</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div style="display:flex;align-items:center;gap:10px">
+    <span style="font-family:'Space Mono',monospace;font-size:14px;color:var(--accent);background:rgba(0,212,255,0.08);border:1px solid rgba(0,212,255,0.2);padding:3px 10px;border-radius:5px">o7d</span>
+    <span style="font-size:13px;color:var(--text3)">منجر أحد</span>
+  </div>
+  <p>© 2025 o7d shop — جميع الحقوق محفوظة</p>
+  <ul class="f-links">
+    <li><a href="#services">الخدمات</a></li>
+    <li><a href="#contact">تواصل</a></li>
+  </ul>
+</footer>
+
+<script>
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('vis'), (Array.from(e.target.parentElement?.children || []).indexOf(e.target) % 4) * 80);
+      }
+    });
+  }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
+
+  document.querySelectorAll('.fu').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
